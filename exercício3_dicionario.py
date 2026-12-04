@@ -2,29 +2,19 @@
 pessoas = {}
 menores = {}
 
-quantidade = int(input("Quantas pessoas deseja cadastrar? "))
-
-for i in range(quantidade):
-    print(f"\nCadastro da pessoa {i + 1}")
-
+for i in range(3):
     nome = input("Nome: ")
     idade = int(input("Idade: "))
     cpf = input("CPF: ")
 
-    pessoas[cpf] = {
-        "nome": nome,
-        "idade": idade,
-        "cpf": cpf
-    }
+    pessoas[nome] = [idade, cpf]
 
-# Separando os menores de 18 anos
-for cpf, dados in list(pessoas.items()):
-    if dados["idade"] < 18:
-        menores[cpf] = dados
-        del pessoas[cpf]
+for nome in pessoas:
+    if pessoas[nome][0] < 18:
+        menores[nome] = pessoas[nome]
 
-print("Pessoas maiores de idade:")
-print(pessoas)
+for nome in menores:
+    del pessoas[nome]
 
-print("Pessoas menores de idade:")
-print(menores)
+print("Maiores de idade:", pessoas)
+print("Menores de idade:", menores)
