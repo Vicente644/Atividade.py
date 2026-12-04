@@ -17,6 +17,6 @@ while True:
         'telefone': telefone
     }
 
-print("AGENDA CADASTRADA")
+print("A AGENDA FOI CADASTRADA")
 
 

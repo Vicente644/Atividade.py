@@ -1,5 +1,5 @@
-principal = {}
-backup = {}
+dados = {}
+copia = {}
 
 while True:
     chave = input("Digite o nome do dado (ou 'sair' para encerrar): ")
@@ -9,17 +9,17 @@ while True:
 
     valor = input("Digite o valor: ")
 
-    principal[chave] = valor
+    dados[chave] = valor
 
-    backup[chave] = valor
+    copia[chave] = valor
 
     
-    if len(principal) == 5:
+    if len(dados) == 5:
         print("Dados do dicionário principal:")
-        print(principal)
+        print(dados)
 
-        principal.clear()
+        dados.clear()
 
 print("Dicionário de backup:")
-print(backup)
+print(copia)
 
