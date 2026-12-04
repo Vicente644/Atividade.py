@@ -7,14 +7,17 @@ for i in range(3):
     idade = int(input("Idade: "))
     cpf = input("CPF: ")
 
-    pessoas[nome] = [idade, cpf]
+    pessoas[cpf] = {
+        "nome": nome,
+        "idade": idade,
+        "cpf": cpf
+    }
 
-for nome in pessoas:
-    if pessoas[nome][0] < 18:
-        menores[nome] = pessoas[nome]
-
-for nome in menores:
-    del pessoas[nome]
+# Separando os menores de 18 anos
+for cpf, dados in list(pessoas.items()):
+    if dados["idade"] < 18:
+        menores[cpf] = dados
+        del pessoas[cpf]
 
 print("Maiores de idade:", pessoas)
 print("Menores de idade:", menores)
