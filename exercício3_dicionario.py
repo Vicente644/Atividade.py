@@ -17,7 +17,6 @@ for i in range(quantidade):
         "cpf": cpf
     }
 
-# Separando os menores de 18 anos
 for cpf, dados in list(pessoas.items()):
     if dados["idade"] < 18:
         menores[cpf] = dados
